@@ -1,0 +1,355 @@
+.product-reveal {
+    position: relative;
+    height: 300vh;
+    background: #000;
+}
+
+.product-reveal__inner {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Background */
+.product-reveal__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.product-reveal__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(124, 58, 237, 0.07) 50%, transparent 70%);
+    filter: blur(60px);
+    opacity: 0;
+}
+
+.product-reveal__vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+}
+
+/* Stage */
+.product-reveal__stage {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-reveal__glasses {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    opacity: 0;
+}
+
+/* ===== LARGE PRODUCT GLASSES ===== */
+.reveal-glasses {
+    position: relative;
+    width: 680px;
+    height: 220px;
+    margin: 0 auto;
+}
+
+.reveal-glasses__frame {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.reveal-glasses__lens {
+    width: 260px;
+    height: 110px;
+    background: linear-gradient(135deg, rgba(15, 25, 50, 0.8) 0%, rgba(8, 15, 30, 0.6) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        inset 0 0 30px rgba(59, 130, 246, 0.1),
+        0 0 60px rgba(59, 130, 246, 0.08);
+}
+
+.reveal-glasses__lens--left {
+    border-radius: 18px 4px 4px 18px;
+}
+
+.reveal-glasses__lens--right {
+    border-radius: 4px 18px 18px 4px;
+}
+
+.reveal-lens-glow {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+    filter: blur(20px);
+}
+
+.reveal-lens-glow--right {
+    left: auto;
+    right: -20px;
+}
+
+.reveal-lens-reflection {
+    position: absolute;
+    top: -30px;
+    left: -20px;
+    width: 100px;
+    height: 200px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+    transform: rotate(-25deg);
+    border-radius: 50%;
+}
+
+.reveal-lens-reflection--right {
+    left: auto;
+    right: -20px;
+}
+
+.reveal-lens-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.reveal-glasses__bridge {
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.reveal-bridge-inner {
+    width: 32px;
+    height: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.reveal-glasses__temple {
+    position: absolute;
+    top: 89px;
+    width: 110px;
+    height: 5px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08), transparent);
+    border-radius: 3px;
+}
+
+.reveal-glasses__temple--left {
+    left: -90px;
+    transform: rotate(-6deg);
+    transform-origin: right center;
+    background: linear-gradient(270deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08), transparent);
+}
+
+.reveal-glasses__temple--right {
+    right: -90px;
+    transform: rotate(6deg);
+    transform-origin: left center;
+}
+
+/* Light sweep */
+.reveal-glasses__sweep {
+    position: absolute;
+    top: 40px;
+    left: -100%;
+    width: 60px;
+    height: 120px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    transform: skewX(-20deg);
+    animation: sweepAnim 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes sweepAnim {
+    0% {
+        left: -10%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 110%;
+        opacity: 0;
+    }
+}
+
+/* Cameras */
+.reveal-glasses__camera {
+    position: absolute;
+    top: 57px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reveal-glasses__camera--left {
+    left: 10px;
+}
+
+.reveal-glasses__camera--right {
+    right: 10px;
+}
+
+.reveal-glasses__camera::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    box-shadow: 0 0 8px var(--color-blue);
+}
+
+/* Hotspots */
+.reveal-hotspots {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.reveal-hotspot {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+}
+
+.hotspot-ping {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1px solid var(--color-blue);
+    animation: hotspotPing 2s ease-out infinite;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes hotspotPing {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+.hotspot-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    box-shadow: 0 0 12px var(--color-blue);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.hotspot-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--color-cyan);
+    white-space: nowrap;
+    padding: 4px 8px;
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 2px;
+    background: rgba(6, 182, 212, 0.05);
+}
+
+/* Ground */
+.product-reveal__ground {
+    width: 500px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+    margin-top: 20px;
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
+}
+
+/* Text */
+.product-reveal__text {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+}
+
+.product-reveal__text h2 {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+}
+
+.product-reveal__text .text-label {
+    letter-spacing: 0.25em;
+    color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reveal-glasses {
+        width: 340px;
+        height: 120px;
+        transform: scale(0.65);
+        transform-origin: center;
+    }
+
+    .reveal-glasses__lens {
+        width: 130px;
+        height: 55px;
+    }
+
+    .product-reveal__glow {
+        width: 350px;
+        height: 350px;
+    }
+}

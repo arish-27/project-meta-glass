@@ -1,0 +1,154 @@
+/* =============================================
+   FINAL CTA SECTION
+   ============================================= */
+
+.final-cta {
+    position: relative;
+    background: #020408;
+    overflow: hidden;
+    padding: clamp(100px, 15vw, 200px) 0;
+    text-align: center;
+}
+
+.final-cta__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.final-cta__glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 900px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, rgba(124, 58, 237, 0.08) 45%, transparent 70%);
+    filter: blur(80px);
+}
+
+.final-cta__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 100%);
+}
+
+.final-cta__ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    pointer-events: none;
+}
+
+.final-cta__ring--1 {
+    width: 600px;
+    height: 600px;
+    animation: ctaRingPulse 6s ease-in-out infinite alternate;
+}
+
+.final-cta__ring--2 {
+    width: 900px;
+    height: 900px;
+    border-style: dashed;
+    border-color: rgba(6, 182, 212, 0.08);
+}
+
+@keyframes ctaRingPulse {
+    from {
+        transform: translate(-50%, -50%) scale(0.95);
+        opacity: 0.4;
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1.05);
+        opacity: 0.8;
+    }
+}
+
+.final-cta__content {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+}
+
+.final-cta__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 2px;
+    color: var(--color-cyan);
+}
+
+.final-cta__badge-icon {
+    color: var(--color-cyan);
+}
+
+.final-cta__heading {
+    margin: 0;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+}
+
+.final-cta__sub {
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    text-transform: uppercase;
+}
+
+.final-cta__buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.final-cta__btn {
+    padding: 18px 36px;
+    font-size: 13px;
+}
+
+.final-cta__brand-tag {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: var(--color-text-tertiary);
+}
+
+.final-cta__x {
+    color: var(--color-blue);
+}
+
+@media (max-width: 600px) {
+    .final-cta__buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .final-cta__btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

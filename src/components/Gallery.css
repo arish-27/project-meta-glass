@@ -1,0 +1,281 @@
+/* =============================================
+   GALLERY SECTION & LIGHTBOX
+   ============================================= */
+
+.gallery {
+    position: relative;
+    background: var(--color-bg);
+}
+
+.gallery__header {
+    margin-bottom: 48px;
+}
+
+.gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.gallery-item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-blue);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
+}
+
+.gallery-item:focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+}
+
+.gallery-item__image {
+    width: 100%;
+    height: 100%;
+}
+
+/* Futuristic CSS placeholder graphics */
+.gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.gallery-ph__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.gallery-ph__cross-h {
+    position: absolute;
+    width: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.gallery-ph__cross-v {
+    position: absolute;
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.gallery-ph__label-num {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+}
+
+.gallery-ph__label {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+    z-index: 2;
+    padding: 6px 12px;
+    background: rgba(5, 5, 5, 0.6);
+    border: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+}
+
+/* Hover overlay */
+.gallery-item__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 5, 5, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+    color: var(--color-blue);
+}
+
+.gallery-item:hover .gallery-item__overlay {
+    opacity: 1;
+}
+
+.gallery-item__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--color-text-primary);
+    text-transform: uppercase;
+}
+
+/* =============================================
+   LIGHTBOX
+   ============================================= */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    background: rgba(0, 0, 0, 0.92);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: lbFadeIn 0.3s ease;
+}
+
+@keyframes lbFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gallery-lb__close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 10;
+}
+
+.gallery-lb__close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05);
+}
+
+.gallery-lb__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-fast);
+    z-index: 10;
+}
+
+.gallery-lb__nav:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: var(--color-blue);
+    color: #fff;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-lb__nav--prev {
+    left: 32px;
+}
+
+.gallery-lb__nav--next {
+    right: 32px;
+}
+
+.gallery-lb__content {
+    max-width: 860px;
+    width: 100%;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.gallery-lb__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: #020408;
+}
+
+.gallery-lb__info {
+    padding: 24px 32px;
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.gallery-lb__description {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin: 0;
+    flex: 1;
+}
+
+.gallery-lb__counter {
+    color: var(--color-blue);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .gallery__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-lb__nav--prev {
+        left: 12px;
+    }
+
+    .gallery-lb__nav--next {
+        right: 12px;
+    }
+
+    .gallery-lb__info {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+    }
+}

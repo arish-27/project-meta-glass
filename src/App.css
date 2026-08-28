@@ -1,0 +1,29 @@
+/* ============================================
+   APP WRAPPER
+   ============================================ */
+
+.app {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.app--loading {
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.app--ready {
+  opacity: 1;
+  animation: appReveal 0.8s ease-out forwards;
+}
+
+@keyframes appReveal {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

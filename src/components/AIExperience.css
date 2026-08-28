@@ -1,0 +1,350 @@
+.ai-experience {
+    background: var(--color-bg-secondary);
+    position: relative;
+}
+
+.ai-experience__header {
+    text-align: center;
+    margin-bottom: clamp(60px, 8vw, 100px);
+    opacity: 0;
+}
+
+.ai-experience__sub {
+    max-width: 480px;
+    margin: 16px auto 0;
+}
+
+/* Interface frame */
+.ai-experience__interface {
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: rgba(3, 8, 20, 0.8);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    opacity: 0;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Status bar */
+.ai-interface__status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(59, 130, 246, 0.06);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-cyan);
+}
+
+.ai-interface__status-left,
+.ai-interface__status-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    box-shadow: 0 0 8px var(--color-cyan);
+    animation: statusPulse 1.5s ease infinite;
+}
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+.ai-status-active {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+/* Body */
+.ai-interface__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 400px;
+}
+
+/* Visual analyzer */
+.ai-interface__visual {
+    padding: 32px;
+    border-right: 1px solid rgba(59, 130, 246, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.ai-visual__scan-area {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ai-visual__crosshair {
+    position: relative;
+    width: 180px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ai-visual__crosshair-h {
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.ai-visual__crosshair-v {
+    position: absolute;
+    height: 100%;
+    width: 1px;
+    background: rgba(59, 130, 246, 0.2);
+}
+
+.ai-visual__corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-blue);
+    border-style: solid;
+    border-width: 0;
+}
+
+.ai-visual__corner--tl {
+    top: 0;
+    left: 0;
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.ai-visual__corner--tr {
+    top: 0;
+    right: 0;
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.ai-visual__corner--bl {
+    bottom: 0;
+    left: 0;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.ai-visual__corner--br {
+    bottom: 0;
+    right: 0;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+.ai-visual__scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-blue), transparent);
+    animation: aiScanMove 1.2s linear infinite;
+}
+
+@keyframes aiScanMove {
+    0% {
+        top: 0;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+.ai-visual__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-blue);
+    margin-top: 8px;
+}
+
+/* Progress */
+.ai-visual__progress-section {
+    padding: 0 4px;
+}
+
+.ai-visual__progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--color-text-secondary);
+    margin-bottom: 8px;
+}
+
+.ai-visual__progress-track {
+    height: 2px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.ai-visual__progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-blue), var(--color-cyan));
+    border-radius: 1px;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.5);
+}
+
+/* Waveform */
+.ai-visual__waveform {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 32px;
+}
+
+.ai-waveform-bar {
+    flex: 1;
+    background: rgba(59, 130, 246, 0.4);
+    border-radius: 1px;
+    animation: waveAnim 1.2s ease-in-out infinite alternate;
+    min-width: 2px;
+}
+
+@keyframes waveAnim {
+    0% {
+        transform: scaleY(0.3);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scaleY(1);
+        opacity: 0.9;
+    }
+}
+
+/* Conversation */
+.ai-interface__conversation {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-conv__label {
+    margin-bottom: 4px;
+}
+
+.ai-conv__messages {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.ai-conv__message {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.ai-conv__message--visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.ai-conv__message-role {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+}
+
+.ai-conv__message--user .ai-conv__message-role {
+    color: var(--color-text-secondary);
+}
+
+.ai-conv__message--ai .ai-conv__message-role {
+    color: var(--color-blue);
+}
+
+.ai-conv__message-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    white-space: pre-line;
+}
+
+.ai-conv__message--user .ai-conv__message-text {
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+/* Particles */
+.ai-conv__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ai-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--color-blue);
+    opacity: 0;
+    animation: particleFade 3s ease-in-out infinite;
+}
+
+@keyframes particleFade {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ai-interface__body {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-interface__visual {
+        border-right: none;
+        border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    }
+}
